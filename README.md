@@ -1,0 +1,33 @@
+# cannux/.github
+
+*[Français plus bas](#cannuxgithub-1)*
+
+This repository holds the [Cannux](https://cannux.ca/) organization's profile and the community files shared by every Cannux repository.
+
+| File | What it is |
+| --- | --- |
+| [`profile/README.md`](profile/README.md) | The page shown at [github.com/cannux](https://github.com/cannux) |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute: workflow, signed commits, sign-off, licensing |
+| [`SECURITY.md`](SECURITY.md) | How to report a vulnerability privately |
+| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | The Contributor Covenant 2.1, in English and French |
+
+GitHub applies these files to any repository in the organization that doesn't have its own copy, so each one only needs to be maintained here.
+
+Changes follow the [contributing guide](CONTRIBUTING.md). Project decisions are recorded in [`cannux/cannux`](https://github.com/cannux/cannux/tree/main/decisions).
+
+---
+
+# cannux/.github
+
+Ce dépôt contient le profil de l'organisation [Cannux](https://cannux.ca/fr/) et les fichiers communautaires communs à tous les dépôts de Cannux.
+
+| Fichier | Description |
+| --- | --- |
+| [`profile/README.md`](profile/README.md) | La page affichée à [github.com/cannux](https://github.com/cannux) |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md#contribuer-à-cannux) | Comment contribuer : processus, validations signées, attestation, licences |
+| [`SECURITY.md`](SECURITY.md#politique-de-sécurité) | Comment signaler une vulnérabilité en privé |
+| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md#francais) | Le Contributor Covenant 2.1, en français et en anglais |
+
+GitHub applique ces fichiers à tout dépôt de l'organisation qui n'a pas sa propre copie : chacun n'a donc besoin d'être tenu à jour qu'ici.
+
+Les modifications suivent le [guide de contribution](CONTRIBUTING.md#contribuer-à-cannux). Les décisions du projet sont consignées dans [`cannux/cannux`](https://github.com/cannux/cannux/tree/main/decisions).
