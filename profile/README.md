@@ -14,7 +14,7 @@
 <p align="center">
   <a href="https://cannux.ca/">cannux.ca</a> ·
   <a href="https://cannux.ca/fr/">Français</a> ·
-  <a href="https://github.com/cannux/cannux/discussions/1">Vote on the foundation</a> ·
+  <a href="https://github.com/cannux/cannux/blob/main/decisions/0001-foundation-debian.md">Based on Debian</a> ·
   <a href="mailto:cannux@torvos.ca">Contact</a>
 </p>
 
@@ -22,13 +22,13 @@
 
 Cannux is a proposed **sovereign Canadian Linux distribution**: developed in the open, governed transparently, and reviewed so that Canadians can understand, audit and rely on every part of it.
 
-We are not reinventing Linux. We start from a mature upstream distribution, review its code for anything that could introduce bias or outside control, and build only on what has been verified.
+We are not reinventing Linux. We start from **Debian**, a mature, community-governed distribution, review its code for anything that could introduce bias or outside control, and build only on what has been verified.
 
-> **Status: early days.** Nothing to download yet. The community is choosing the upstream foundation. [Have your say in the poll.](https://github.com/cannux/cannux/discussions/1)
+> **Status: early days.** Nothing to download yet. The community chose **Debian** as the foundation, and we are now setting up the infrastructure to mirror, review and rebuild it in Canada. [Read the decision.](https://github.com/cannux/cannux/blob/main/decisions/0001-foundation-debian.md)
 
 ### The plan
 
-1. **Select a foundation.** A mature, well-supported upstream distribution.
+1. **Select a foundation.** ✅ [Debian](https://github.com/cannux/cannux/blob/main/decisions/0001-foundation-debian.md), starting with Debian 13 "trixie".
 2. **Review it.** Audit the code, dependencies, infrastructure and build process, with every review recorded and signed.
 3. **Build and verify.** Add what a complete operating system needs, held to the same standard.
 
@@ -53,13 +53,13 @@ Start with the [contributing guide](https://github.com/cannux/.github/blob/main/
 
 Cannux est un projet de **distribution Linux canadienne souveraine** : développée ouvertement, gouvernée de façon transparente et vérifiée afin que les Canadiennes et les Canadiens puissent en comprendre, en auditer et en utiliser chaque composante en toute confiance.
 
-Nous ne réinventons pas Linux. Nous partons d'une distribution éprouvée, nous en examinons le code pour repérer tout ce qui pourrait introduire un biais ou un contrôle extérieur, et nous ne bâtissons que sur ce qui a été vérifié.
+Nous ne réinventons pas Linux. Nous partons de **Debian**, une distribution éprouvée et gouvernée par sa communauté, nous en examinons le code pour repérer tout ce qui pourrait introduire un biais ou un contrôle extérieur, et nous ne bâtissons que sur ce qui a été vérifié.
 
-> **État : les débuts.** Rien à télécharger pour l'instant. La communauté choisit la distribution de base. [Votez dans le sondage.](https://github.com/cannux/cannux/discussions/1)
+> **État : les débuts.** Rien à télécharger pour l'instant. La communauté a choisi **Debian** comme fondation, et nous mettons maintenant en place l'infrastructure pour la reproduire, l'examiner et la recompiler au Canada. [Lire la décision.](https://github.com/cannux/cannux/blob/main/decisions/0001-foundation-debian.md#0001-debian-comme-fondation-de-cannux)
 
 #### Le plan
 
-1. **Choisir une fondation.** Une distribution mature et bien soutenue.
+1. **Choisir une fondation.** ✅ [Debian](https://github.com/cannux/cannux/blob/main/decisions/0001-foundation-debian.md#0001-debian-comme-fondation-de-cannux), à commencer par Debian 13 « trixie ».
 2. **L'examiner.** Auditer le code, les dépendances, l'infrastructure et le processus de compilation, chaque examen étant consigné et signé.
 3. **Bâtir et vérifier.** Ajouter ce qu'il faut pour un système d'exploitation complet, selon la même norme.
 
