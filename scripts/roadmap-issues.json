@@ -1,0 +1,459 @@
+[
+  {
+    "phase": "Phase 3",
+    "repo": "cannux",
+    "title": "Buy two hardware tokens for the archive signing keys",
+    "body": "Buy two hardware security tokens (e.g. YubiKey or Nitrokey) that support OpenPGP: one main, one backup.\n\nThese will hold the Cannux archive signing subkeys. See [GOVERNANCE.md: signing keys](https://github.com/cannux/.github/blob/main/GOVERNANCE.md#signing-keys).",
+    "labels": [
+      "enhancement"
+    ]
+  },
+  {
+    "phase": "Phase 3",
+    "repo": "cannux",
+    "title": "Create the offline OpenPGP primary key 'Cannux Archive Signing Key'",
+    "body": "On an offline machine, create an OpenPGP primary key with the **certify** capability only, named \"Cannux Archive Signing Key\".\n\n- Set an expiry date and record it\n- Generate a revocation certificate and store it offline\n- Record the process in a decision record (key creation needs one, per GOVERNANCE.md)",
+    "labels": [
+      "enhancement",
+      "decision"
+    ]
+  },
+  {
+    "phase": "Phase 3",
+    "repo": "cannux",
+    "title": "Create signing subkeys for the apt archive and release checksums",
+    "body": "From the primary key, create two signing subkeys:\n\n- one for the apt archive (`Release` / `InRelease` files)\n- one for release checksums (`SHA256SUMS`)\n\nLoad both onto the hardware tokens. Depends on the primary key issue.",
+    "labels": [
+      "enhancement"
+    ]
+  },
+  {
+    "phase": "Phase 3",
+    "repo": "cannux",
+    "title": "Store offline backups of the primary key in two places",
+    "body": "Back up the primary key offline in two separate physical locations, e.g. an encrypted USB drive and a paper backup (`paperkey`).\n\nDocument where backups are kept (in general terms, not exact locations) in `docs/keys.md`.",
+    "labels": [
+      "enhancement"
+    ]
+  },
+  {
+    "phase": "Phase 3",
+    "repo": "cannux",
+    "title": "Write docs/keys.md: fingerprints, expiry, rotation and revocation",
+    "body": "Document the archive signing keys:\n\n- full fingerprints of the primary key and each subkey\n- expiry dates and the renewal process\n- how keys are rotated and how a compromised key is revoked\n- who holds the keys (per GOVERNANCE.md)\n\nEnglish and French.",
+    "labels": [
+      "documentation"
+    ]
+  },
+  {
+    "phase": "Phase 3",
+    "repo": "cannux",
+    "title": "Publish key fingerprints on cannux.ca, the README and the keyring repo",
+    "body": "Publish the archive key fingerprints in three independent places so users can cross-check them:\n\n- cannux.ca (English and French pages)\n- the `cannux/cannux` README\n- `cannux-archive-keyring`",
+    "labels": [
+      "documentation"
+    ]
+  },
+  {
+    "phase": "Phase 3",
+    "repo": "cannux",
+    "title": "Document the rule: release signing never runs on GitHub-hosted runners",
+    "body": "Record in `docs/keys.md` (and a decision record if needed) that release and archive signing happens only on a maintainer-controlled machine or a self-hosted runner, never on a GitHub-hosted runner, and that private keys are never stored in GitHub Secrets.",
+    "labels": [
+      "documentation",
+      "decision"
+    ]
+  },
+  {
+    "phase": "Phase 4",
+    "repo": "cannux-infra",
+    "title": "Choose and rent a Canadian server for the mirror",
+    "body": "Rent one VPS or dedicated server in a Canadian data centre, from a Canadian-owned provider if possible, with about 2 TB of storage to start.\n\nRecord the choice and the hosting criteria in a decision record.",
+    "labels": [
+      "enhancement",
+      "decision",
+      "help wanted"
+    ]
+  },
+  {
+    "phase": "Phase 4",
+    "repo": "cannux-infra",
+    "title": "Point mirror.cannux.ca and apt.cannux.ca at the server",
+    "body": "Create DNS records for `mirror.cannux.ca` and `apt.cannux.ca`, and set up HTTPS (e.g. Let's Encrypt).",
+    "labels": [
+      "enhancement"
+    ]
+  },
+  {
+    "phase": "Phase 4",
+    "repo": "cannux-infra",
+    "title": "Mirror Debian 13 main, non-free-firmware and source (amd64)",
+    "body": "Set up a mirror of Debian 13 \"trixie\" with `aptly` or `debmirror`:\n\n- components: `main`, `non-free-firmware`\n- architecture: `amd64`\n- include `source`\n\nDocument the configuration in `cannux-infra`.",
+    "labels": [
+      "enhancement",
+      "help wanted"
+    ]
+  },
+  {
+    "phase": "Phase 4",
+    "repo": "cannux-infra",
+    "title": "Take dated snapshots of the mirrored source",
+    "body": "Take a dated snapshot of the mirrored source so every review refers to a fixed, reproducible version. Decide the snapshot schedule and how long snapshots are kept.",
+    "labels": [
+      "enhancement"
+    ]
+  },
+  {
+    "phase": "Phase 4",
+    "repo": "cannux-infra",
+    "title": "Import Tier 0 source packages into git with dgit",
+    "body": "Import the Tier 0 source packages into git with `dgit` and push them to a separate organization (e.g. `cannux-src`), one repo each:\n\ngcc, binutils, glibc, dpkg, apt, gnupg, linux, grub",
+    "labels": [
+      "enhancement",
+      "tier-0"
+    ]
+  },
+  {
+    "phase": "Phase 4",
+    "repo": "cannux-infra",
+    "title": "Script the full server setup so it can be rebuilt from scratch",
+    "body": "Automate the server setup (mirror, apt repo, HTTPS) in `cannux-infra`, so the server can be rebuilt from scratch. No secrets or host details in this repo: they belong in the private ops repository.",
+    "labels": [
+      "enhancement",
+      "help wanted"
+    ]
+  },
+  {
+    "phase": "Phase 4",
+    "repo": "cannux-infra",
+    "title": "Interim: host the Cannux apt repo on GitHub Pages",
+    "body": "Until the Canadian server is ready, host the small Cannux apt repository (keyring, base-files, artwork, defaults) on GitHub Pages under a cannux.ca name, so it can move later without changing URLs.",
+    "labels": [
+      "enhancement"
+    ]
+  },
+  {
+    "phase": "Phase 5",
+    "repo": "cannux-audit",
+    "title": "Define the ledger format in SPEC.md",
+    "body": "Write `SPEC.md` defining a ledger entry: package, version, file path, SHA-256, verdict (pass, concern, fail), scope (full, delta, automated), reviewer, date, notes and signature.\n\nInclude an example entry and how entries are signed.",
+    "labels": [
+      "documentation",
+      "decision"
+    ]
+  },
+  {
+    "phase": "Phase 5",
+    "repo": "cannux-ledger",
+    "title": "Write the core CLI: hash a source package and report review status",
+    "body": "Write the first version of the `cannux-ledger` CLI in Python:\n\n- hash every file in a Debian source package\n- compare the hashes against the ledger in `cannux-audit`\n- list what is unreviewed, or changed since the last review",
+    "labels": [
+      "enhancement",
+      "help wanted"
+    ]
+  },
+  {
+    "phase": "Phase 5",
+    "repo": "cannux-ledger",
+    "title": "Add delta mode: show only changes since the last reviewed version",
+    "body": "Add a mode that shows only the diff between the last reviewed version of a package and a new one, so reviewers don't re-read unchanged files.",
+    "labels": [
+      "enhancement"
+    ]
+  },
+  {
+    "phase": "Phase 5",
+    "repo": "cannux-ledger",
+    "title": "Add scanners for endpoints, binary blobs, entropy and tarball differences",
+    "body": "Add automated scanners that flag:\n\n- hardcoded URLs, domains and IP addresses\n- binary blobs\n- high-entropy strings\n- differences between release tarballs and upstream git",
+    "labels": [
+      "enhancement",
+      "help wanted"
+    ]
+  },
+  {
+    "phase": "Phase 5",
+    "repo": "cannux-audit",
+    "title": "GitHub Action: check every ledger entry is signed by a registered reviewer",
+    "body": "Add a workflow that fails a pull request if any new ledger entry isn't signed by a reviewer listed in MAINTAINERS.md. Pin every action by full commit SHA.",
+    "labels": [
+      "enhancement"
+    ]
+  },
+  {
+    "phase": "Phase 5",
+    "repo": "cannux",
+    "title": "Publish an audit status page on cannux.ca",
+    "body": "Add a page to cannux.ca (English and French) showing the percentage of each audit tier reviewed, generated from the ledger.",
+    "labels": [
+      "enhancement",
+      "needs-translation"
+    ]
+  },
+  {
+    "phase": "Phase 5",
+    "repo": "cannux-audit",
+    "title": "Write the reviewer guide",
+    "body": "Write a guide for reviewers: what to look for, how to record a finding, how to sign a ledger entry, and when a finding must go through the security policy instead. English and French.",
+    "labels": [
+      "documentation",
+      "good first issue"
+    ]
+  },
+  {
+    "phase": "Phase 5",
+    "repo": "cannux-audit",
+    "title": "Begin Tier 0 reviews, then Tier 1",
+    "body": "Start reviewing Tier 0 packages (toolchain, core libraries, package manager, kernel, bootloader), then Tier 1 (openssh, openssl, sudo, systemd, ca-certificates, NTP, DNS). Track each package as its own issue as work starts.",
+    "labels": [
+      "tier-0",
+      "tier-1",
+      "help wanted"
+    ]
+  },
+  {
+    "phase": "Phase 6",
+    "repo": "cannux-archive-keyring",
+    "title": "Package cannux-archive-keyring",
+    "body": "Build the keyring package:\n\n- public key in `/usr/share/keyrings/`\n- `/etc/apt/sources.list.d/cannux.sources` in deb822 format",
+    "labels": [
+      "enhancement"
+    ]
+  },
+  {
+    "phase": "Phase 6",
+    "repo": "cannux-base-files",
+    "title": "Rebuild base-files with Cannux identity",
+    "body": "Import Debian's `base-files` with `dgit clone base-files trixie` and change `/etc/os-release` to `NAME=\"Cannux\"`, `ID=cannux`, `ID_LIKE=debian`. Version it like `13.8cannux1`. Keep Debian's `debian/copyright`.",
+    "labels": [
+      "enhancement"
+    ]
+  },
+  {
+    "phase": "Phase 6",
+    "repo": "cannux-artwork",
+    "title": "Package cannux-artwork with boot themes and wallpapers",
+    "body": "Create the Debian package for Tuque, wallpapers, and GRUB and Plymouth themes, registered with `update-alternatives` as Debian's `desktop-base` does. The themes and wallpapers still need designing.",
+    "labels": [
+      "enhancement",
+      "help wanted"
+    ]
+  },
+  {
+    "phase": "Phase 6",
+    "repo": "cannux-defaults",
+    "title": "Create the cannux-defaults metapackage",
+    "body": "Create the metapackage for the default desktop, apps and settings, with English and French locales installed. Depends on decision 0002 (default desktop).",
+    "labels": [
+      "enhancement"
+    ]
+  },
+  {
+    "phase": "Phase 6",
+    "repo": "cannux",
+    "title": "Set up sbuild and git-buildpackage and publish packages to the apt repo",
+    "body": "Document and set up the package build process (`sbuild` in clean chroots, `git-buildpackage`), and publish the identity packages to the Cannux apt repo, signed with the archive subkey.",
+    "labels": [
+      "enhancement",
+      "documentation"
+    ]
+  },
+  {
+    "phase": "Phase 6",
+    "repo": "cannux",
+    "title": "Decision 0002: choose the default desktop environment",
+    "body": "Choose the default desktop (GNOME, KDE Plasma or Xfce). Open a discussion (and optionally a poll), then record the result as decision 0002.",
+    "labels": [
+      "decision"
+    ]
+  },
+  {
+    "phase": "Phase 6",
+    "repo": "cannux",
+    "title": "Review Debian's trademark policy and add TRADEMARKS.md",
+    "body": "Check Cannux follows Debian's trademark policy (\"based on Debian\", no Debian logo), and write `TRADEMARKS.md` covering use of the Cannux name and Tuque. English and French.",
+    "labels": [
+      "documentation"
+    ]
+  },
+  {
+    "phase": "Phase 7",
+    "repo": "cannux-live",
+    "title": "Write the live-build configuration for trixie with Calamares",
+    "body": "In `cannux-live`, write the `lb config` setup for Debian 13, the package lists, and the Calamares installer configured with Cannux branding.",
+    "labels": [
+      "enhancement",
+      "help wanted"
+    ]
+  },
+  {
+    "phase": "Phase 7",
+    "repo": "cannux-live",
+    "title": "Put all build logic in plain scripts (make or just)",
+    "body": "Keep build logic in plain scripts so it runs the same on any CI or on a laptop. Workflow files should only call the scripts.",
+    "labels": [
+      "enhancement"
+    ]
+  },
+  {
+    "phase": "Phase 7",
+    "repo": "cannux-live",
+    "title": "Workflow: build the ISO in a debian:trixie container on every push",
+    "body": "Add a GitHub Actions workflow that builds the ISO in a `debian:trixie` container on every push to `main`. Pin all actions by full commit SHA.",
+    "labels": [
+      "enhancement"
+    ]
+  },
+  {
+    "phase": "Phase 7",
+    "repo": "cannux-live",
+    "title": "Boot-test each ISO in QEMU",
+    "body": "Boot each built ISO in QEMU in the same workflow, and fail the build if it doesn't reach the installer or desktop.",
+    "labels": [
+      "enhancement",
+      "help wanted"
+    ]
+  },
+  {
+    "phase": "Phase 7",
+    "repo": "cannux-live",
+    "title": "Generate an SBOM with each build",
+    "body": "Produce a software bill of materials (every package and version) with each ISO build, and publish it alongside the ISO.",
+    "labels": [
+      "enhancement"
+    ]
+  },
+  {
+    "phase": "Phase 7",
+    "repo": "cannux-live",
+    "title": "Track reproducibility: build twice and compare checksums",
+    "body": "Run a second, independent build and compare checksums. Report differences, and work towards a bit-for-bit reproducible ISO.",
+    "labels": [
+      "enhancement"
+    ]
+  },
+  {
+    "phase": "Phase 7",
+    "repo": "cannux-live",
+    "title": "Decide where ISOs are hosted (2 GB GitHub limit)",
+    "body": "GitHub release assets are limited to 2 GB per file. Keep the ISO under that, or upload it to `download.cannux.ca` on the Canadian server.",
+    "labels": [
+      "decision"
+    ]
+  },
+  {
+    "phase": "Phase 8",
+    "repo": "cannux-live",
+    "title": "Release v0.1.0 with ISO, SBOM and SHA256SUMS",
+    "body": "Tag `v0.1.0` and create a GitHub Release with the ISO, SBOM and `SHA256SUMS`.",
+    "labels": [
+      "enhancement"
+    ]
+  },
+  {
+    "phase": "Phase 8",
+    "repo": "cannux-live",
+    "title": "Sign SHA256SUMS with the release subkey",
+    "body": "Sign `SHA256SUMS` with the release subkey, on a maintainer-controlled machine, and attach `SHA256SUMS.sig` to the release.",
+    "labels": [
+      "enhancement"
+    ]
+  },
+  {
+    "phase": "Phase 8",
+    "repo": "cannux",
+    "title": "Write the 'Verify your download' page",
+    "body": "Add a page to cannux.ca, in English and French, explaining how to check the checksum and signature of a download.",
+    "labels": [
+      "documentation",
+      "good first issue",
+      "needs-translation"
+    ]
+  },
+  {
+    "phase": "Phase 8",
+    "repo": "cannux",
+    "title": "Write the v0.1 release notes",
+    "body": "Write release notes: what's included, what's been reviewed so far (with ledger status), and known issues. English and French.",
+    "labels": [
+      "documentation"
+    ]
+  },
+  {
+    "phase": "Phase 8",
+    "repo": "cannux",
+    "title": "Add a Download section to cannux.ca",
+    "body": "Add a Download section to the site (English and French), clearly marked as a preview not for production use.",
+    "labels": [
+      "enhancement",
+      "needs-translation"
+    ]
+  },
+  {
+    "phase": "Phase 8",
+    "repo": "cannux",
+    "title": "Announce the 0.1 Tech Preview",
+    "body": "Announce on LinkedIn, Discussions and relevant Canadian tech communities, with a specific call for Tier 0 reviewers.",
+    "labels": [
+      "documentation"
+    ]
+  },
+  {
+    "phase": "Phase 8",
+    "repo": "cannux",
+    "title": "Add Cannux to the Debian Derivatives Census",
+    "body": "Add Cannux to the Debian Derivatives Census on the Debian wiki.",
+    "labels": [
+      "documentation",
+      "good first issue"
+    ]
+  },
+  {
+    "phase": "Phase 9",
+    "repo": "cannux",
+    "title": "Audit public URLs: use cannux.ca names only",
+    "body": "Check every public URL the project uses (apt, mirror, downloads, images) is a cannux.ca name, never a `github.io` or `githubusercontent.com` address, and fix any that aren't.",
+    "labels": [
+      "enhancement",
+      "good first issue"
+    ]
+  },
+  {
+    "phase": "Phase 9",
+    "repo": "cannux-infra",
+    "title": "Set up a second git remote mirror for every repo",
+    "body": "Mirror every repository to a second git remote, e.g. a self-hosted Forgejo on the Canadian server, and keep it in sync automatically.",
+    "labels": [
+      "enhancement",
+      "help wanted"
+    ]
+  },
+  {
+    "phase": "Phase 9",
+    "repo": "cannux-infra",
+    "title": "Export issues and discussions on a schedule",
+    "body": "Export issues, pull requests and discussions regularly (GitHub API or `gh`), so the project's history can be imported elsewhere.",
+    "labels": [
+      "enhancement",
+      "help wanted"
+    ]
+  },
+  {
+    "phase": "Phase 9",
+    "repo": "cannux",
+    "title": "Decision 0003: hosting criteria for the move off GitHub",
+    "body": "Record the criteria for Canadian hosting: Canadian-owned provider, Canadian data centre, no foreign parent company with legal access to the data.",
+    "labels": [
+      "decision"
+    ]
+  },
+  {
+    "phase": "Phase 9",
+    "repo": "cannux-infra",
+    "title": "Stand up Forgejo at git.cannux.ca",
+    "body": "When funded, set up Forgejo at `git.cannux.ca`, make it the primary, and leave GitHub as a read-only mirror. Forgejo Actions reads mostly the same workflow syntax, so the thin workflow wrappers should move with little change.",
+    "labels": [
+      "enhancement"
+    ]
+  }
+]

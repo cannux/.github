@@ -7,10 +7,10 @@ labels: ["enhancement", "needs-triage"]
 
 <!--
 Big changes (defaults, infrastructure, policy) start as a discussion first:
-https://github.com/cannux/cannux/discussions/categories/ideas
+https://github.com/cannux/cannux/discussions/categories/ideas-id%C3%A9es
 
 Les grands changements (réglages par défaut, infrastructure, politiques) commencent d'abord par une discussion :
-https://github.com/cannux/cannux/discussions/categories/ideas
+https://github.com/cannux/cannux/discussions/categories/ideas-id%C3%A9es
 -->
 
 ## The problem · Le problème
