@@ -1,0 +1,21 @@
+[
+  {"name": "bug",              "color": "d73a4a", "description": "Something is broken · Quelque chose est brisé"},
+  {"name": "enhancement",      "color": "a2eeef", "description": "Improvement or new feature · Amélioration ou nouvelle fonctionnalité"},
+  {"name": "documentation",    "color": "0075ca", "description": "Documentation · Documentation"},
+  {"name": "question",         "color": "d876e3", "description": "Question · Question"},
+  {"name": "good first issue", "color": "7057ff", "description": "Good for newcomers · Bon pour les nouveaux venus"},
+  {"name": "help wanted",      "color": "008672", "description": "Extra attention is needed · Besoin d'aide"},
+  {"name": "needs-triage",     "color": "ededed", "description": "Not yet looked at by a maintainer · Pas encore vu par un responsable"},
+  {"name": "needs-translation","color": "fbca04", "description": "Needs English or French text · Texte français ou anglais à ajouter"},
+  {"name": "decision",         "color": "5319e7", "description": "Needs or records a project decision · Décision du projet requise ou consignée"},
+  {"name": "duplicate",        "color": "cfd3d7", "description": "Already reported · Déjà signalé"},
+  {"name": "wontfix",          "color": "ffffff", "description": "Will not be worked on · Ne sera pas traité"},
+  {"name": "needs-review",     "color": "f9d0c4", "description": "Waiting for audit review · En attente d'examen d'audit"},
+  {"name": "reviewed",         "color": "0e8a16", "description": "Audit review complete · Examen d'audit terminé"},
+  {"name": "finding",          "color": "b60205", "description": "Audit review finding · Constatation d'examen d'audit"},
+  {"name": "tier-0",           "color": "3d0000", "description": "Audit tier 0: trust root (toolchain, kernel, bootloader) · Base de confiance"},
+  {"name": "tier-1",           "color": "7a0000", "description": "Audit tier 1: control points (ssh, TLS, sudo, certificates) · Points de contrôle"},
+  {"name": "tier-2",           "color": "b31b1b", "description": "Audit tier 2: base system · Système de base"},
+  {"name": "tier-3",           "color": "e06666", "description": "Audit tier 3: desktop · Bureau"},
+  {"name": "tier-4",           "color": "f4cccc", "description": "Audit tier 4: everything else · Tout le reste"}
+]

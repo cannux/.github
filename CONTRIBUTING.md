@@ -24,7 +24,7 @@ Not sure where to start? Say hello in [Discussions](https://github.com/cannux/ca
 - **Small fixes** (typos, broken links, clear bugs): open a pull request directly.
 - **Larger changes** (new features, new packages, changes to how the project works): open an issue or a discussion first, so the work can be agreed before you spend time on it.
 - **Security vulnerabilities:** do not open a public issue. Follow the [security policy](SECURITY.md).
-- **Project decisions** (for example the foundation distro or the default desktop) are recorded as decision records in [`cannux/cannux`](https://github.com/cannux/cannux), after public discussion.
+- **Project decisions** (for example the foundation distro or the default desktop) are recorded as decision records in [`cannux/cannux`](https://github.com/cannux/cannux), after public discussion. How decisions are made is set out in [`GOVERNANCE.md`](GOVERNANCE.md).
 
 ## Making a change
 
@@ -99,7 +99,7 @@ Vous ne savez pas par où commencer? Présentez-vous dans les [Discussions](http
 - **Petites corrections** (coquilles, liens brisés, bogues évidents) : ouvrez directement une demande de tirage (pull request).
 - **Changements plus importants** (nouvelles fonctionnalités, nouveaux paquets, changements au fonctionnement du projet) : ouvrez d'abord un ticket ou une discussion, afin que le travail soit convenu avant que vous y consacriez du temps.
 - **Vulnérabilités de sécurité :** n'ouvrez pas de ticket public. Suivez la [politique de sécurité](SECURITY.md).
-- **Les décisions du projet** (par exemple la distribution de base ou le bureau par défaut) sont consignées dans des registres de décision dans [`cannux/cannux`](https://github.com/cannux/cannux), après une discussion publique.
+- **Les décisions du projet** (par exemple la distribution de base ou le bureau par défaut) sont consignées dans des registres de décision dans [`cannux/cannux`](https://github.com/cannux/cannux), après une discussion publique. Le processus de décision est décrit dans [`GOVERNANCE.md`](GOVERNANCE.md#gouvernance-de-cannux).
 
 ## Proposer un changement
 
