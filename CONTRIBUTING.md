@@ -45,7 +45,13 @@ git config --global user.signingkey ~/.ssh/id_ed25519.pub
 git config --global commit.gpgsign true
 ```
 
-Then add the same key on GitHub under **Settings → SSH and GPG keys → New SSH key**, with the key type **Signing Key**. OpenPGP keys work too. Unsigned commits cannot be merged.
+Then add the same key on GitHub under **Settings → SSH and GPG keys → New SSH key**, with the key type **Signing Key**. If the key is already there as an authentication key, add it a second time as a signing key. OpenPGP keys work too.
+
+On Windows, give the full path to the key, for example `git config --global user.signingkey "$HOME/.ssh/id_ed25519.pub"` in PowerShell. If your key has a passphrase and you use a graphical tool such as GitHub Desktop, load the key into the Windows SSH agent with `ssh-add` first, as the tool can't ask for the passphrase.
+
+Commits you make in GitHub's web editor are signed by GitHub automatically.
+
+**Unsigned commits:** the `main` branch of every repository only accepts signed commits, so a pull request with unsigned commits can't be merged on GitHub. A maintainer may ask you to sign and force-push (`git commit --amend --no-edit -S -s`, then `git push --force-with-lease`), or may squash your changes locally into one commit, keep you as the author, and sign it themselves. In that case the pull request shows as closed rather than merged, with a comment linking the commit. Please sign your own commits, so maintainers don't have to.
 
 ## Sign-off (Developer Certificate of Origin)
 
@@ -61,9 +67,18 @@ This adds `Signed-off-by: Your Name <you@example.com>` to the message. Use your 
 
 Contributions are accepted under the licence of the repository they are made to. Each repository's licence is in its `LICENSE` or `LICENCE` file, or for Debian packaging, in `debian/copyright`. There is no separate contributor licence agreement.
 
+## AI-assisted contributions
+
+You may use AI tools to help with a contribution, on two conditions:
+
+- **Say so.** State in the pull request which tools you used and for what, for example "drafted with an AI assistant, then reviewed and tested". This helps reviewers, and it isn't held against you.
+- **You're responsible for it.** Understand every line you submit, check that it's accurate and that it works, and be ready to explain it in review. Don't submit changes you haven't read, or claims (about Cannux, Debian or anything else) you haven't checked.
+
+AI tools must not be used to produce audit ledger entries: a review entry records that a person reviewed the code, and signs for it.
+
 ## Code reviews for the audit
 
-Reviews recorded in [`cannux-audit`](https://github.com/cannux/cannux-audit) follow their own process, set out in that repository. In short: each review is tied to the SHA-256 hash of the files reviewed and is signed by the reviewer. A reviewer guide is coming in Phase 5 of the launch plan.
+Reviews recorded in [`cannux-audit`](https://github.com/cannux/cannux-audit) follow their own process, set out in that repository and in the [reviewer guide](https://github.com/cannux/cannux-audit/blob/main/REVIEWER-GUIDE.md). In short: each review is tied to the SHA-256 hash of the files reviewed and is signed by the reviewer.
 
 ## English and French
 
@@ -120,7 +135,13 @@ git config --global user.signingkey ~/.ssh/id_ed25519.pub
 git config --global commit.gpgsign true
 ```
 
-Ajoutez ensuite la même clé dans GitHub sous **Settings → SSH and GPG keys → New SSH key**, avec le type **Signing Key**. Les clés OpenPGP fonctionnent aussi. Les validations non signées ne peuvent pas être fusionnées.
+Ajoutez ensuite la même clé dans GitHub sous **Settings → SSH and GPG keys → New SSH key**, avec le type **Signing Key**. Si la clé y figure déjà comme clé d'authentification, ajoutez-la une deuxième fois comme clé de signature. Les clés OpenPGP fonctionnent aussi.
+
+Sous Windows, indiquez le chemin complet de la clé, par exemple `git config --global user.signingkey "$HOME/.ssh/id_ed25519.pub"` dans PowerShell. Si votre clé est protégée par une phrase secrète et que vous utilisez un outil graphique comme GitHub Desktop, chargez d'abord la clé dans l'agent SSH de Windows avec `ssh-add`, car l'outil ne peut pas demander la phrase secrète.
+
+Les validations faites dans l'éditeur Web de GitHub sont signées automatiquement par GitHub.
+
+**Validations non signées :** la branche `main` de chaque dépôt n'accepte que des validations signées. Une demande de tirage qui contient des validations non signées ne peut donc pas être fusionnée sur GitHub. Un responsable peut vous demander de signer et de pousser de nouveau (`git commit --amend --no-edit -S -s`, puis `git push --force-with-lease`), ou il peut regrouper vos changements localement en une seule validation, en vous gardant comme auteur, et la signer lui-même. Dans ce cas, la demande de tirage apparaît comme fermée plutôt que fusionnée, avec un commentaire qui renvoie à la validation. Veuillez signer vos propres validations, pour que les responsables n'aient pas à le faire.
 
 ## Attestation (Developer Certificate of Origin)
 
@@ -136,9 +157,18 @@ Cela ajoute `Signed-off-by: Votre Nom <vous@exemple.ca>` au message. Utilisez vo
 
 Les contributions sont acceptées sous la licence du dépôt auquel elles sont faites. La licence de chaque dépôt se trouve dans son fichier `LICENSE` ou `LICENCE` ou, pour l'empaquetage Debian, dans `debian/copyright`. Il n'y a pas d'entente de licence de contributeur distincte.
 
+## Contributions assistées par l'IA
+
+Vous pouvez utiliser des outils d'IA pour vous aider à contribuer, à deux conditions :
+
+- **Dites-le.** Indiquez dans la demande de tirage quels outils vous avez utilisés et pour quoi faire, par exemple « rédigé avec un assistant d'IA, puis relu et testé ». Cela aide les examinateurs, et on ne vous le reprochera pas.
+- **Vous en êtes responsable.** Comprenez chaque ligne que vous soumettez, vérifiez qu'elle est exacte et qu'elle fonctionne, et soyez prêt à l'expliquer pendant l'examen. Ne soumettez pas de changements que vous n'avez pas lus, ni d'affirmations (sur Cannux, Debian ou autre chose) que vous n'avez pas vérifiées.
+
+Les outils d'IA ne doivent pas servir à produire des entrées du registre d'audit : une entrée d'examen atteste qu'une personne a examiné le code, et elle la signe.
+
 ## Examens de code pour l'audit
 
-Les examens consignés dans [`cannux-audit`](https://github.com/cannux/cannux-audit) suivent leur propre processus, décrit dans ce dépôt. En bref : chaque examen est lié à l'empreinte SHA-256 des fichiers examinés et est signé par l'examinateur. Un guide de l'examinateur sera publié à la phase 5 du plan de lancement.
+Les examens consignés dans [`cannux-audit`](https://github.com/cannux/cannux-audit) suivent leur propre processus, décrit dans ce dépôt et dans le [guide de l'examinateur](https://github.com/cannux/cannux-audit/blob/main/REVIEWER-GUIDE.md#guide-de-lexaminateur). En bref : chaque examen est lié à l'empreinte SHA-256 des fichiers examinés et est signé par l'examinateur.
 
 ## Français et anglais
 
