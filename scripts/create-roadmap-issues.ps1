@@ -1,5 +1,6 @@
-# Creates one GitHub issue per remaining launch-plan item and adds each to the Cannux roadmap project
-# with its Phase set. Safe to run more than once: issues whose title already exists are not duplicated.
+# Creates one GitHub issue per launch-plan item and adds each to the Cannux roadmap project with its
+# Phase set. Items marked "close": true (completed phases) are closed as completed and set to Done.
+# Safe to run more than once: issues whose title already exists are not duplicated.
 #
 # Before running:
 #   1. Install the GitHub CLI:   winget install GitHub.cli
@@ -17,6 +18,9 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+# Read gh output as UTF-8, so titles with accents or emoji compare correctly when checking for duplicates
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding = [System.Text.Encoding]::UTF8
 $utf8 = New-Object System.Text.UTF8Encoding $false
 $items = Get-Content -Raw -Encoding UTF8 "$PSScriptRoot\roadmap-issues.json" | ConvertFrom-Json
 
@@ -29,6 +33,11 @@ function Get-PhaseField {
   return $fields | Where-Object { $_.name -eq "Phase" }
 }
 
+function Get-Field($name) {
+  $fields = (gh project field-list $ProjectNumber --owner $Owner --format json | ConvertFrom-Json).fields
+  return $fields | Where-Object { $_.name -eq $name }
+}
+
 $phase = Get-PhaseField
 if (-not $phase) {
   $opts = (0..9 | ForEach-Object { "Phase $_" }) -join ","
@@ -39,6 +48,10 @@ if (-not $phase) {
     $phase = Get-PhaseField
   }
 }
+
+$status = Get-Field "Status"
+$doneOption = if ($status) { $status.options | Where-Object { $_.name -eq "Done" } } else { $null }
+if (-not $doneOption) { Write-Warning "No 'Status' field with a 'Done' option: completed items won't get a status." }
 
 # --- Existing issue titles, per repo (to avoid duplicates) ----------------------------------
 $existing = @{}
@@ -54,8 +67,10 @@ foreach ($i in $items) {
     Write-Host "skip   $($i.repo): $($i.title) (already exists)"
     $skipped++; continue
   }
+  $closeIt = ($i.PSObject.Properties.Name -contains "close") -and $i.close
   if ($DryRun) {
-    Write-Host "[dry run] $($i.phase) | $($i.repo): $($i.title)  [$($i.labels -join ', ')]"
+    $note = if ($closeIt) { "  (will be closed as Done)" } else { "" }
+    Write-Host "[dry run] $($i.phase) | $($i.repo): $($i.title)  [$($i.labels -join ', ')]$note"
     continue
   }
 
@@ -63,7 +78,9 @@ foreach ($i in $items) {
   $body = $i.body + "`n`n---`n_From the Cannux launch plan, $($i.phase)._"
   [System.IO.File]::WriteAllText($bodyFile, $body, $utf8)
 
-  $url = gh issue create --repo "$Owner/$($i.repo)" --title $i.title --body-file $bodyFile --label ($i.labels -join ",")
+  $createArgs = @("issue", "create", "--repo", "$Owner/$($i.repo)", "--title", $i.title, "--body-file", $bodyFile)
+  if ($i.labels -and $i.labels.Count -gt 0) { $createArgs += @("--label", ($i.labels -join ",")) }
+  $url = & gh @createArgs
   Remove-Item $bodyFile
   $url = ($url | Select-Object -Last 1).Trim()
 
@@ -75,7 +92,14 @@ foreach ($i in $items) {
     Write-Warning "No '$($i.phase)' option in the Phase field; set it by hand for $url"
   }
 
-  Write-Host "added  $($i.phase) | $url"
+  if ($closeIt) {
+    gh issue close $url --reason completed | Out-Null
+    if ($doneOption) {
+      gh project item-edit --id $item.id --project-id $project.id --field-id $status.id --single-select-option-id $doneOption.id | Out-Null
+    }
+  }
+
+  Write-Host "added  $($i.phase) | $url$(if ($closeIt) { '  (closed, Done)' })"
   $created++
 }
 

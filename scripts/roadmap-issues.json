@@ -1,5 +1,33 @@
 [
   {
+    "phase": "Phase 0",
+    "repo": "cannux",
+    "close": true,
+    "labels": [
+      "decision"
+    ],
+    "title": "Phase 0: Settle the foundation ✅",
+    "body": "Completed. Cannux is based on **Debian**, starting with Debian 13 \"trixie\".\n\n- [x] Community poll on the foundation distribution ([Discussion #1](https://github.com/cannux/cannux/discussions/1)): Debian received the most votes\n- [x] Poll closed and the result posted\n- [x] [Decision 0001: Debian as the foundation for Cannux](https://github.com/cannux/cannux/blob/main/decisions/0001-foundation-debian.md), with the reasons, alternatives and trade-offs\n- [x] The model recorded: a Debian derivative that mirrors and rebuilds all of Debian's source in Canada, and changes it only where a review finds a problem\n- [x] [Decision records](https://github.com/cannux/cannux/tree/main/decisions) set up, with a process for future decisions\n- [x] The README, the org profile and [cannux.ca](https://cannux.ca/) (English and French) updated to explain the decision"
+  },
+  {
+    "phase": "Phase 1",
+    "repo": "cannux",
+    "close": true,
+    "labels": [],
+    "title": "Phase 1: GitHub organization and repositories ✅",
+    "body": "Completed. The project now belongs to the [cannux](https://github.com/cannux) organization rather than a personal account.\n\n- [x] Organization created, with two-factor authentication required for all members\n- [x] `torvos/cannux` transferred to [`cannux/cannux`](https://github.com/cannux/cannux)\n- [x] [cannux.ca](https://cannux.ca/) still served by GitHub Pages from the org repository\n- [x] Nine more repositories created, each with a bilingual README and a licence: [`.github`](https://github.com/cannux/.github), [`cannux-archive-keyring`](https://github.com/cannux/cannux-archive-keyring), [`cannux-base-files`](https://github.com/cannux/cannux-base-files), [`cannux-artwork`](https://github.com/cannux/cannux-artwork), [`cannux-defaults`](https://github.com/cannux/cannux-defaults), [`cannux-live`](https://github.com/cannux/cannux-live), [`cannux-audit`](https://github.com/cannux/cannux-audit), [`cannux-ledger`](https://github.com/cannux/cannux-ledger), [`cannux-infra`](https://github.com/cannux/cannux-infra)\n- [x] Rulesets on `main` in every repository: signed commits required, force pushes blocked, deletion blocked (required pull request reviews will be added once there is a second maintainer)\n- [x] Secret scanning, push protection, Dependabot alerts and private vulnerability reporting turned on\n- [x] GitHub Actions restricted to GitHub's own actions and selected ones, pinned to full commit SHAs, with read-only workflow permissions\n- [x] Org profile, avatar and social preview set up\n- [x] Artwork moved to [`cannux-artwork`](https://github.com/cannux/cannux-artwork) and licensed CC BY-SA 4.0"
+  },
+  {
+    "phase": "Phase 2",
+    "repo": "cannux",
+    "close": true,
+    "labels": [
+      "documentation"
+    ],
+    "title": "Phase 2: Governance and community files ✅",
+    "body": "Completed. Everything below lives in [`cannux/.github`](https://github.com/cannux/.github) and applies to every repository in the organization, in English and French.\n\n- [x] [`GOVERNANCE.md`](https://github.com/cannux/.github/blob/main/GOVERNANCE.md): founder-led for now, moving to a Maintainer Council at three active maintainers; roles, decision-making, signing-key custody, conflicts of interest\n- [x] [`MAINTAINERS.md`](https://github.com/cannux/.github/blob/main/MAINTAINERS.md)\n- [x] [`CONTRIBUTING.md`](https://github.com/cannux/.github/blob/main/CONTRIBUTING.md): workflow, signed commits, Developer Certificate of Origin sign-off\n- [x] [`CODE_OF_CONDUCT.md`](https://github.com/cannux/.github/blob/main/CODE_OF_CONDUCT.md): Contributor Covenant 2.1\n- [x] [`SECURITY.md`](https://github.com/cannux/.github/blob/main/SECURITY.md): private reporting, response targets, coordinated disclosure\n- [x] `CODEOWNERS` in every repository, assigning the `@cannux/maintainers` team\n- [x] Issue templates for bugs, ideas and audit review findings, plus a pull request checklist\n- [x] Labels in every repository, including audit tiers (`tier-0` to `tier-4`) and review status\n- [x] [Discussion](https://github.com/cannux/cannux/discussions) categories: Announcements, General, Ideas, Q&A, Audit, Decisions, Polls\n- [x] Public roadmap project, with the remaining launch-plan items as issues"
+  },
+  {
     "phase": "Phase 3",
     "repo": "cannux",
     "title": "Buy two hardware tokens for the archive signing keys",
