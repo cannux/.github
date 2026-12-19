@@ -73,7 +73,7 @@ Maintainers disclose employment, funding or other relationships that could affec
 
 ## Code of conduct
 
-Everyone in the project follows the [code of conduct](CODE_OF_CONDUCT.md). Maintainers are responsible for enforcing it. Reports can be sent privately to [cannux@torvos.ca](mailto:cannux@torvos.ca).
+Everyone in the project follows the [code of conduct](CODE_OF_CONDUCT.md). Maintainers are responsible for enforcing it. Reports can be sent privately to [conduct@cannux.ca](mailto:conduct@cannux.ca).
 
 ## Changing this document
 
@@ -154,7 +154,7 @@ Les responsables divulguent tout emploi, financement ou autre relation qui pourr
 
 ## Code de conduite
 
-Toutes les personnes qui participent au projet respectent le [code de conduite](CODE_OF_CONDUCT.md#francais). Les responsables sont chargés de le faire respecter. Les signalements peuvent être envoyés en privé à [cannux@torvos.ca](mailto:cannux@torvos.ca).
+Toutes les personnes qui participent au projet respectent le [code de conduite](CODE_OF_CONDUCT.md#francais). Les responsables sont chargés de le faire respecter. Les signalements peuvent être envoyés en privé à [conduct@cannux.ca](mailto:conduct@cannux.ca).
 
 ## Modifier ce document
 

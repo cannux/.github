@@ -86,7 +86,7 @@ Cannux is bilingual. User-facing text (the website, READMEs, documentation, the 
 
 ## Questions
 
-Ask in [Discussions](https://github.com/cannux/cannux/discussions) or email [cannux@torvos.ca](mailto:cannux@torvos.ca).
+Ask in [Discussions](https://github.com/cannux/cannux/discussions) or email [hello@cannux.ca](mailto:hello@cannux.ca).
 
 ---
 
@@ -176,4 +176,4 @@ Cannux est bilingue. Les textes destinés aux utilisateurs (le site Web, les REA
 
 ## Questions
 
-Posez vos questions dans les [Discussions](https://github.com/cannux/cannux/discussions) ou écrivez à [cannux@torvos.ca](mailto:cannux@torvos.ca).
+Posez vos questions dans les [Discussions](https://github.com/cannux/cannux/discussions) ou écrivez à [hello@cannux.ca](mailto:hello@cannux.ca).

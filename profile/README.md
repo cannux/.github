@@ -15,7 +15,7 @@
   <a href="https://cannux.ca/">cannux.ca</a> ·
   <a href="https://cannux.ca/fr/">Français</a> ·
   <a href="https://github.com/cannux/cannux/blob/main/decisions/0001-foundation-debian.md">Based on Debian</a> ·
-  <a href="mailto:cannux@torvos.ca">Contact</a>
+  <a href="mailto:hello@cannux.ca">Contact</a>
 </p>
 
 ---

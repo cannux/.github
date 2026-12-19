@@ -15,7 +15,7 @@ Cannux has no releases yet. Until the first release, this policy covers the code
 Report privately in one of these ways:
 
 1. **GitHub private vulnerability reporting (preferred):** open the **Security** tab of the affected repository and choose **Report a vulnerability**.
-2. **Email:** [cannux@torvos.ca](mailto:cannux@torvos.ca), with "SECURITY" in the subject line.
+2. **Email:** [security@cannux.ca](mailto:security@cannux.ca), with "SECURITY" in the subject line.
 
 Please include as much of the following as you can:
 
@@ -63,7 +63,7 @@ Cannux n'a encore publié aucune version. D'ici la première version, cette poli
 Faites un signalement privé de l'une des façons suivantes :
 
 1. **Signalement privé de vulnérabilité sur GitHub (privilégié) :** ouvrez l'onglet **Security** du dépôt concerné et choisissez **Report a vulnerability**.
-2. **Courriel :** [cannux@torvos.ca](mailto:cannux@torvos.ca), avec « SÉCURITÉ » dans l'objet.
+2. **Courriel :** [security@cannux.ca](mailto:security@cannux.ca), avec « SÉCURITÉ » dans l'objet.
 
 Veuillez inclure autant de ces renseignements que possible :
 
